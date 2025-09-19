@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnel Sanchez - Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slide-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .slide-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #00d991;
+            margin-top: 8px;
+            border-radius: 9999px;
+        }
+
+        /* Custom glow effect */
+        .card-glow {
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 20px rgba(0, 217, 145, 0.5);
+        }
+
+        /* Carousel specific styles */
+        .carousel-container {
+            width: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-item {
+            flex: 0 0 100%;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .carousel-item {
+                flex: 0 0 calc(100% / 2); /* Show 2 items on medium screens */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .carousel-item {
+                flex: 0 0 calc(100% / 3); /* Show 3 items on large screens */
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-gray-200 antialiased overflow-x-hidden">
+
+    <!-- Hero Section -->
+    <div id="hero" class="relative min-h-screen flex items-center justify-center p-8 bg-slate-900 overflow-hidden">
+        <!-- Background elements (optional, for visual effect) -->
+        <div class="absolute inset-0 z-0 bg-slate-950"></div>
+        <div class="absolute top-0 right-0 z-10 w-64 h-64 bg-teal-500 rounded-full blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 z-10 w-48 h-48 bg-teal-500 rounded-full blur-3xl opacity-10 translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="z-20 max-w-6xl mx-auto flex flex-col md:flex-row items-center space-y-12 md:space-y-0 md:space-x-16">
+            <div class="text-center md:text-left slide-in">
+                <p class="text-lg text-teal-400 font-medium">Hello, I'm</p>
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mt-2 leading-tight">Arnel Sanchez</h1>
+                <h2 class="text-2xl md:text-3xl lg:text-4xl text-gray-400 mt-2">3rd Year College Student</h2>
+                <p class="mt-6 text-gray-400 max-w-xl">
+                    A Student who face the college journey in his life with full of dedications and hardwork to face
+                    the challenges and to end up in the final stages.
+                </p>
+                <a href="#what-i-do" class="inline-block mt-8 px-8 py-3 bg-teal-500 text-slate-900 font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    Let's Talk
+                </a>
+            </div>
+            <div class="w-64 h-64 md:w-80 md:h-80 relative flex-shrink-0 slide-in">
+                <div class="absolute inset-0 bg-teal-500 rounded-full blur-2xl opacity-20"></div>
+                <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-teal-500">
+                    <img src="profe.jpg" alt="Tayyab Sajjad" class="w-full h-full object-cover rounded-full">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What I Do Section -->
+    <section id="what-i-do" class="py-20 bg-slate-800 text-center slide-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-base text-teal-400 font-medium tracking-wide uppercase">My Services</h2>
+            <h3 class="section-header text-4xl md:text-5xl font-bold mt-2 inline-block">What I Do</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <!-- Service Card 1 -->
+                <div class="bg-slate-900 p-8 rounded-2xl shadow-lg card-glow slide-in">
+                    <div class="text-5xl text-teal-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><path d="M12 2a10 10 0 1 0 10 10c0-5.523-4.477-10-10-10z"/><path d="m14.5 10-2-2-2 2M12 18V8"/></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-100">Nature vibe</h4>
+                    <p class="mt-4 text-gray-400">
+                        In the quiet presence of nature, we are reminded that life was never ment to be rushed.
+                    </p>
+                </div>
+                <!-- Service Card 2 -->
+                <div class="bg-slate-900 p-8 rounded-2xl shadow-lg card-glow slide-in">
+                    <div class="text-5xl text-teal-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" x2="16" y1="13" y2="13"/><line x1="8" x2="16" y1="17" y2="17"/><line x1="10" x2="14" y1="9" y2="9"/></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-100">Lessen to Music</h4>
+                    <p class="mt-4 text-gray-400">
+                        The beauty of life is not found in the loudness of music, but in the spaces between the notes, the silence
+                        that allow us to hear our own thoughts.
+                    </p>
+                </div>
+                <!-- Service Card 3 -->
+                <div class="bg-slate-900 p-8 rounded-2xl shadow-lg card-glow slide-in">
+                    <div class="text-5xl text-teal-400 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 1 0 10 10c0-5.523-4.477-10-10-10z"/><path d="m14.5 10-2-2-2 2M12 18V8"/></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-100">Spend Time Alone</h4>
+                    <p class="mt-4 text-gray-400">
+                        Spending time alone is not loneliness, it is a sacred meeting with the self.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Projects Section (Updated to a Carousel) -->
+    <section id="recent-projects" class="py-20 bg-slate-900 text-center slide-in">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-base text-teal-400 font-medium tracking-wide uppercase">My Portfolio</h2>
+            <h3 class="section-header text-4xl md:text-5xl font-bold mt-2 inline-block">Recent Projects</h3>
+            
+
+            <div class="mt-12 relative flex items-center">
+                <button id="prevBtn" class="flex-shrink-0 p-4 rounded-full bg-teal-500 text-slate-900 shadow-lg hover:scale-110 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+
+                <div class="carousel-container flex-grow mx-4">
+                    <div id="carousel" class="carousel-wrapper">
+                        <!-- Project Cards - Add more as needed -->
+                        <div class="carousel-item">
+                            <div class="bg-slate-800 p-4 rounded-2xl shadow-lg card-glow">
+                                <img src="pro1.jpg" alt="Project 1" class="w-full h-auto rounded-xl">
+                                <div class="mt-4">
+                                    <h4 class="text-lg font-semibold text-gray-100">Flood Control Projects</h4>
+                                    <p class="text-gray-400 text-sm">Corruption</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="bg-slate-800 p-4 rounded-2xl shadow-lg card-glow">
+                                <img src="pro2.jpg" alt="Project 2" class="w-full h-auto rounded-xl">
+                                <div class="mt-4">
+                                    <h4 class="text-lg font-semibold text-gray-100">Tagay Project</h4> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="bg-slate-800 p-4 rounded-2xl shadow-lg card-glow">
+                                <img src="pro3.jpg" alt="Project 3" class="w-full h-auto rounded-xl">
+                                <div class="mt-4">
+                                    <h4 class="text-lg font-semibold text-gray-100">Capstone Project</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Add more project cards here -->
+                        <div class="carousel-item">
+                            <div class="bg-slate-800 p-4 rounded-2xl shadow-lg card-glow">
+                                <img src="pro4.jpg" alt="Project 4" class="w-full h-auto rounded-xl">
+                                <div class="mt-4">
+                                    <h4 class="text-lg font-semibold text-gray-100">Talisay Project</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="bg-slate-800 p-4 rounded-2xl shadow-lg card-glow">
+                                <img src="pro5.jpg" alt="Project 5" class="w-full h-auto rounded-xl">
+                                <div class="mt-4">
+                                    <h4 class="text-lg font-semibold text-gray-100">Hiking Project</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="nextBtn" class="flex-shrink-0 p-4 rounded-full bg-teal-500 text-slate-900 shadow-lg hover:scale-110 transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-slate-950 text-center text-gray-500">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025 Arnel Sanchez. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for slide-in effect
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const slideInElements = document.querySelectorAll('.slide-in');
+        slideInElements.forEach(el => observer.observe(el));
+
+        // Carousel logic
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const items = document.querySelectorAll('.carousel-item');
+
+        let currentIndex = 0;
+        const totalItems = items.length;
+        let itemsPerView = 1;
+
+        // Function to update items per view based on screen size
+        function updateItemsPerView() {
+            if (window.innerWidth >= 1024) {
+                itemsPerView = 3;
+            } else if (window.innerWidth >= 768) {
+                itemsPerView = 2;
+            } else {
+                itemsPerView = 1;
+            }
+            updateCarousel();
+            updateButtons();
+        }
+
+        // Function to update the carousel position
+        function updateCarousel() {
+            const itemWidth = items[0].offsetWidth;
+            const newTransformValue = -currentIndex * itemWidth;
+            carousel.style.transform = `translateX(${newTransformValue}px)`;
+        }
+
+        // Function to update the button states (disabled/enabled)
+        function updateButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex >= totalItems - itemsPerView;
+        }
+
+        // Event listeners for buttons
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+                updateButtons();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < totalItems - itemsPerView) {
+                currentIndex++;
+                updateCarousel();
+                updateButtons();
+            }
+        });
+
+        // Initial setup and event listeners for resize
+        window.addEventListener('resize', updateItemsPerView);
+        document.addEventListener('DOMContentLoaded', () => {
+            updateItemsPerView();
+        });
+    </script>
+</body>
+</html>
